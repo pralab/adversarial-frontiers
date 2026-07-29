@@ -59,6 +59,8 @@ def _(mo):
 @app.cell(hide_code=True)
 def _():
     import importlib
+    import importlib.util
+    import site
     import subprocess
     import sys
     from pathlib import Path
@@ -80,6 +82,38 @@ def _():
     _c.write_text("setuptools<81\n")
     os.environ["UV_BUILD_CONSTRAINT"] = str(_c)
     os.environ.setdefault("PIP_CONSTRAINT", str(_c))
+
+    def _install(*spec):
+        """uv if present, pip otherwise. Returns True on success."""
+        for cmd in (["uv", "pip", "install", "--python", sys.executable],
+                    [sys.executable, "-m", "pip", "install"]):
+            try:
+                if subprocess.run([*cmd, *spec], capture_output=True,
+                                  text=True, env=os.environ).returncode == 0:
+                    return True
+            except FileNotFoundError:
+                continue
+        return False
+
+    def _need(module):
+        return importlib.util.find_spec(module) is None
+
+    # Satisfy the awkward dependencies here rather than leaving them to the
+    # notebook runner, which installs one module at a time by name and fails on
+    # all three: pkg_resources is not a distribution, adv-lib needs the build
+    # constraint above, and robustbench on PyPI omits autoattack, which is on git.
+    if _need("pkg_resources"):
+        _install("setuptools<81")
+    if _need("adv_lib"):
+        _install("adv-lib")
+    if _need("robustbench") or _need("autoattack"):
+        _install("robustbench @ git+https://github.com/RobustBench/robustbench.git")
+
+    # the interpreter is already running, so it has to be told to look again
+    importlib.invalidate_caches()
+    for _p in site.getsitepackages() + [site.getusersitepackages()]:
+        if _p not in sys.path:
+            sys.path.append(_p)
 
     # molab and marimo.app fetch the notebook file on its own, so the rest of the
     # repository has to be pulled in when it is not already sitting next to it.
