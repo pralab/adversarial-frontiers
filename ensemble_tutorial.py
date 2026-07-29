@@ -1,3 +1,22 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#     "marimo",
+#     "numpy",
+#     "matplotlib",
+#     "torch",
+#     "torchvision",
+#     "adv-lib",
+#     "robustbench @ git+https://github.com/RobustBench/robustbench.git",
+#     "setuptools<81",
+# ]
+#
+# # robustbench imports pkg_resources at runtime and visdom's sdist imports it
+# # at build time; setuptools 81 dropped it, so pin an older one for both.
+# [tool.uv.extra-build-dependencies]
+# visdom = ["setuptools<81"]
+# ///
+
 import marimo
 
 __generated_with = "0.23.5"

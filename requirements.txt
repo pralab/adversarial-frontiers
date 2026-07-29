@@ -13,6 +13,9 @@ tqdm>=4.60.0
 click>=8.0.0
 rich
 
+# robustbench and visdom both need pkg_resources, dropped in setuptools 81
+setuptools<81
+
 # attack implementations used by src/attacks
 adv_lib @ git+https://github.com/jeromerony/adversarial-library.git
 
