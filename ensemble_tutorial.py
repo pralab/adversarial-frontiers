@@ -565,11 +565,9 @@ def _(REF, dist, entry, er, mo, n_eval, norm_ui, tier_ui):
         _i = _names.index(entry["campaign_dir"])
         _pub = er.doi(_front[_i][:_k], _defense[:_k], _emax)
         _check = (
-            f"\n> **Reproduction check.** This model is one we evaluated."
-            f" The result we report, on the same {_k} samples and the same"
-            f" Q={tier_ui.value} ensemble: **{_pub * 100:.1f}**;"
-            f" your run: **{my_doi * 100:.1f}**"
-            f" (difference {abs(my_doi - _pub) * 100:.1f} points).\n"
+            f"\n> **Reproduction check.** We report **{_pub * 100:.1f}**,"
+            f" your run gives **{my_doi * 100:.1f}**"
+            f" ({abs(my_doi - _pub) * 100:.1f} apart).\n"
         )
         _rows = [r for r in _rows if r["id"] != str(_ids[_i])]
 
