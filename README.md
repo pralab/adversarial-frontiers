@@ -21,6 +21,7 @@ Keeping the smallest perturbation per sample gives the **attack frontier**, the 
 - `data/cifar10_eval_1000.npz` — the 1000 CIFAR-10 test images every campaign evaluated
 - `data/reference_cifar10.npz` — precomputed distances, defense frontier and DOI for the 20 CIFAR-10 models we tested
 - `data/model_id_mapping.json` — campaign directory to paper ID (C1..C20)
+- `assets/make_figures.py` — regenerates the static figure used in the tutorial
 
 Model checkpoints are not redistributed. RobustBench downloads them on first use into `models/`.
 

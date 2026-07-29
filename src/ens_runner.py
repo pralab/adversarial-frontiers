@@ -25,7 +25,7 @@ import json
 import random
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -109,13 +109,14 @@ class Attack:
     name: str
     base: str
     kind: str  # "main" | "rst" | "top"
-    index: int  # restart number or target rank; 0 for "main"
+    index: int  # restart seed or target rank, as published; 0 for "main"
     queries: int
+    slot: int = 0  # display only: restarts numbered 1..n within a base attack
 
     @property
     def label(self) -> str:
         if self.kind == "rst":
-            return f"{self.base} (restart {self.index})"
+            return f"{self.base} (restart {self.slot or self.index})"
         if self.kind == "top":
             return f"{self.base} (targeted, rank {self.index})"
         return self.base
@@ -137,7 +138,16 @@ def load_ensemble(norm: str, Q: int, ensemble_dir: Path | None = None) -> dict:
     path = (ensemble_dir or ENSEMBLE_DIR) / f"{norm}_Q{Q}.json"
     spec = json.loads(path.read_text())
     spec["queries"] = dict(spec["attacks"])
-    spec["attacks"] = [parse_attack(n, q) for n, q in spec["queries"].items()]
+    attacks = [parse_attack(n, q) for n, q in spec["queries"].items()]
+
+    # number restarts 1..n in the order they appear, so a reader sees
+    # "restart 1, 2, 3" instead of the published seed indices
+    seen: dict[str, int] = {}
+    for i, a in enumerate(attacks):
+        if a.kind == "rst":
+            seen[a.base] = seen.get(a.base, 0) + 1
+            attacks[i] = replace(a, slot=seen[a.base])
+    spec["attacks"] = attacks
     return spec
 
 
