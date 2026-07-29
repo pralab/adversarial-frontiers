@@ -1,4 +1,4 @@
-[![Project Page](https://img.shields.io/badge/project-page-0b7285)](https://adversarial-frontier.github.io/) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb) [![Open in molab](https://img.shields.io/badge/open%20in-molab-2ea44f)](https://molab.marimo.io/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb) [![arXiv](https://img.shields.io/badge/arXiv-2607.19855-b31b1b)](https://arxiv.org/abs/2607.19855)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb) [![Open in molab](https://img.shields.io/badge/open%20in-molab-2ea44f)](https://molab.marimo.io/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb) [![arXiv](https://img.shields.io/badge/arXiv-2607.19855-b31b1b)](https://arxiv.org/abs/2607.19855)
 
 # Adversarial Frontiers: Minimum-Norm Attack Ensembles for Robustness Evaluation
 
