@@ -126,7 +126,8 @@ This work has been carried out while L. Scionis and L. Melis were enrolled in th
 
 <p align="center">
   <img src="assets/logos/saiferlab.png" alt="sAIfer Lab" height="56">
+  <img src="assets/logos/eu-fund.png" alt="EU Fund" height="56">
   <img src="assets/logos/sec4ai4sec.png" alt="Sec4AI4Sec" height="56">
   <img src="assets/logos/coevolution.png" alt="CoEvolution" height="56">
-  <img src="assets/logos/eu-fund.png" alt="EU Fund" height="56">
+  <img src="assets/logos/fisa.jpg" alt="FISA" height="56">
 </p>
