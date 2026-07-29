@@ -245,7 +245,7 @@ def _(REF, er, mo, np):
 def _(mo):
     acc_ui = mo.ui.slider(
         start=0.10, stop=1.00, step=0.05, value=0.85, show_value=True,
-        label="clean accuracy, at $\\varepsilon = 0$",
+        label="clean accuracy, $\\varepsilon = 0$",
     )
     slope_ui = mo.ui.slider(
         start=0.10, stop=3.00, step=0.05, value=0.60, show_value=True,
@@ -737,7 +737,7 @@ def _(mo):
     model is always measured against the best available yardstick.
 
     Paper: *Adversarial Frontiers: Minimum-Norm Attack Ensembles for Robustness
-    Evaluation*, <https://www.alphaxiv.org/abs/2607.19855>
+    Evaluation*, <https://arxiv.org/abs/2607.19855>
     """)
     return
 
