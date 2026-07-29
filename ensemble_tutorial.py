@@ -69,6 +69,18 @@ def _():
 
     REPO = "https://github.com/pralab/adversarial-frontiers"
 
+    # adv-lib depends on visdom, whose sdist build imports pkg_resources, dropped
+    # in setuptools 81. Hosted runners install packages one at a time, so the
+    # script header above is not consulted; this constraint file is exported to
+    # the environment instead and applies to every uv build in this session.
+    import os
+    import tempfile
+
+    _c = Path(tempfile.gettempdir()) / "af-build-constraints.txt"
+    _c.write_text("setuptools<81\n")
+    os.environ["UV_BUILD_CONSTRAINT"] = str(_c)
+    os.environ.setdefault("PIP_CONSTRAINT", str(_c))
+
     # molab and marimo.app fetch the notebook file on its own, so the rest of the
     # repository has to be pulled in when it is not already sitting next to it.
     HERE = Path(__file__).parent
