@@ -1,4 +1,4 @@
-[![Project Page](https://img.shields.io/badge/Project%20Page-adversarial--frontier.github.io-0b7285?style=for-the-badge&logo=googlechrome&logoColor=white)](https://adversarial-frontier.github.io/) [![arXiv](https://img.shields.io/badge/arXiv-2607.19855-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2607.19855) [![Open in molab](https://img.shields.io/badge/Tutorial-open%20in%20molab-2ea44f?style=for-the-badge)](https://molab.marimo.io/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.py)
+[![Project Page](https://img.shields.io/badge/Project%20Page-adversarial--frontier.github.io-0b7285?style=for-the-badge&logo=googlechrome&logoColor=white)](https://adversarial-frontier.github.io/) [![arXiv](https://img.shields.io/badge/arXiv-2607.19855-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2607.19855) [![Open in Colab](https://img.shields.io/badge/Tutorial-open%20in%20Colab-f9ab00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb) [![Open in molab](https://img.shields.io/badge/-open%20in%20molab-2ea44f?style=for-the-badge)](https://molab.marimo.io/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb)
 
 # Adversarial Frontiers: Minimum-Norm Attack Ensembles for Robustness Evaluation
 
@@ -12,7 +12,8 @@ Keeping the smallest perturbation per sample gives the **attack frontier**, the 
 
 ## Repository Layout
 
-- `ensemble_tutorial.py` — interactive [marimo](https://marimo.io) tutorial
+- `ensemble_tutorial.ipynb` — the tutorial, opens in Colab or molab
+- `ensemble_tutorial.py` — the same tutorial as a [marimo](https://marimo.io) notebook
 - `src/ens_runner.py` — ensemble execution, robustness curve, AUREC and DOI
 - `src/attacks/` — the attack implementations and their registry
 - `src/models/` — `BenchModel`, the wrapper that enforces the per-sample query budget
@@ -98,7 +99,7 @@ net = load_model(model_name="Addepalli2021Towards_RN18", dataset="cifar10",
 
 The tutorial walks through the whole method interactively, from what a robustness curve is, through picking an ensemble and running it, to reading DOI against the models we tested in the paper.
 
-[![Open in molab](https://img.shields.io/badge/Tutorial-open%20in%20molab-2ea44f?style=for-the-badge)](https://molab.marimo.io/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.py)
+[![Open in Colab](https://img.shields.io/badge/Tutorial-open%20in%20Colab-f9ab00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb) [![Open in molab](https://img.shields.io/badge/-open%20in%20molab-2ea44f?style=for-the-badge)](https://molab.marimo.io/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb)
 
 Or run it locally:
 
