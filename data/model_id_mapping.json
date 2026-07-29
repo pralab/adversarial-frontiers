@@ -1,0 +1,144 @@
+{
+ "_metadata": {
+  "description": "Canonical short IDs for every defense in the cifar and imagenet pools. IDs match the paper model-pool tables (CIFAR C0-C20, ImageNet I0-I10). Use these in all paper tables/figures.",
+  "marker_obfuscated": "*",
+  "fixed": true,
+  "notes": [
+   "cifar pool ids C0..C20 aligned to the paper table: C14=Stutz (CCAT), C15=Zhong PGD (adv_k120), C16=Zhong TRADES (trades_k120), C17=Pang, C18=Engstrom (l_inf), C19=Wang, C20=Xu. Xiao removed from the pool.",
+   "imagenet pool ids I0..I10 (I0 = undefended Standard_R50 baseline, excluded; Singh ConvNeXt-T-ConvStem = I10).",
+   "Only the undefended Standard (C0) / Standard_R50 (I0) baselines are excluded from the attacker pool; Stutz (C14) is evaluated."
+  ]
+ },
+ "cifar": {
+  "C0": {
+   "label": "Standard",
+   "campaign_dir": "Standard"
+  },
+  "C1": {
+   "label": "Addepalli et al.",
+   "campaign_dir": "Addepalli2021Towards_RN18"
+  },
+  "C2": {
+   "label": "Augustin et al.",
+   "campaign_dir": "Augustin2020Adversarial_L2"
+  },
+  "C3": {
+   "label": "Chen et al.",
+   "campaign_dir": "Chen2024Data_WRN_34_10"
+  },
+  "C4": {
+   "label": "Cui et al.",
+   "campaign_dir": "Cui2023Decoupled_WRN-28-10"
+  },
+  "C5": {
+   "label": "Engstrom et al. (L2)",
+   "campaign_dir": "Engstrom2019Robustness_L2"
+  },
+  "C6": {
+   "label": "Gowal et al. (WRN-70-16)",
+   "campaign_dir": "Gowal2021Improving_70_16_ddpm_100m"
+  },
+  "C7": {
+   "label": "Gowal et al. (RN-18)",
+   "campaign_dir": "Gowal2021Improving_R18_ddpm_100m"
+  },
+  "C8": {
+   "label": "Jiang et al.",
+   "campaign_dir": "Jiang2023_FastEGL1"
+  },
+  "C9": {
+   "label": "Maini et al.",
+   "campaign_dir": "Maini2020_MSD"
+  },
+  "C10": {
+   "label": "Rade et al. (RN-18)",
+   "campaign_dir": "Rade2021Helper_R18_ddpm"
+  },
+  "C11": {
+   "label": "Rade et al. (RN-18, L2)",
+   "campaign_dir": "Rade2021Helper_R18_ddpm_L2"
+  },
+  "C12": {
+   "label": "Rebuffi et al.",
+   "campaign_dir": "Rebuffi2021Fixing_28_10_cutmix_ddpm"
+  },
+  "C13": {
+   "label": "Sehwag et al.",
+   "campaign_dir": "Sehwag2021Proxy_R18"
+  },
+  "C14": {
+   "label": "Stutz et al. (CCAT)",
+   "campaign_dir": "Stutz2020CCAT"
+  },
+  "C15": {
+   "label": "Zhong et al. (PGD)",
+   "campaign_dir": "adv_k120"
+  },
+  "C16": {
+   "label": "Zhong et al. (TRADES)",
+   "campaign_dir": "trades_k120"
+  },
+  "C17": {
+   "label": "Pang et al.",
+   "campaign_dir": "Pang2022Robustness_WRN70_16"
+  },
+  "C18": {
+   "label": "Engstrom et al.",
+   "campaign_dir": "Engstrom2019Robustness"
+  },
+  "C19": {
+   "label": "Wang et al.",
+   "campaign_dir": "Wang2023Better_WRN-28-10"
+  },
+  "C20": {
+   "label": "Xu et al.",
+   "campaign_dir": "Xu2023Exploring_WRN-28-10"
+  }
+ },
+ "imagenet": {
+  "I0": {
+   "label": "Standard",
+   "campaign_dir": "Standard_R50"
+  },
+  "I1": {
+   "label": "Chen et al.",
+   "campaign_dir": "Chen2024Data_WRN_50_2"
+  },
+  "I2": {
+   "label": "Debenedetti et al.",
+   "campaign_dir": "Debenedetti2022Light_XCiT-S12"
+  },
+  "I3": {
+   "label": "Rodriguez Munoz et al.",
+   "campaign_dir": "RodriguezMunoz2024Characterizing_Swin-B"
+  },
+  "I4": {
+   "label": "Singh et al. (ViT-S)",
+   "campaign_dir": "Singh2023Revisiting_ViT-S-ConvStem"
+  },
+  "I5": {
+   "label": "Wong et al.",
+   "campaign_dir": "Wong2020Fast"
+  },
+  "I6": {
+   "label": "Engstrom et al.",
+   "campaign_dir": "Engstrom2019Robustness"
+  },
+  "I7": {
+   "label": "Salman et al. (RN-18)",
+   "campaign_dir": "Salman2020Do_R18"
+  },
+  "I8": {
+   "label": "Salman et al. (RN-50)",
+   "campaign_dir": "Salman2020Do_R50"
+  },
+  "I9": {
+   "label": "Singh et al. (ConvNeXt-S)",
+   "campaign_dir": "Singh2023Revisiting_ConvNeXt-S-ConvStem"
+  },
+  "I10": {
+   "label": "Singh et al. (ConvNeXt-T)",
+   "campaign_dir": "Singh2023Revisiting_ConvNeXt-T-ConvStem"
+  }
+ }
+}

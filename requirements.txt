@@ -1,0 +1,20 @@
+# Adversarial Frontiers tutorial -- standalone bundle
+#
+# For CUDA, install torch first from https://pytorch.org (pick your CUDA build),
+# then run: pip install -r requirements.txt
+
+marimo>=0.13
+torch>=2.0.0
+torchvision>=0.15.0
+numpy>=1.24.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+tqdm>=4.60.0
+click>=8.0.0
+rich
+
+# attack implementations used by src/attacks
+adv_lib @ git+https://github.com/jeromerony/adversarial-library.git
+
+# model zoo + the CIFAR-10 loader that defines the evaluation samples
+robustbench @ git+https://github.com/RobustBench/robustbench.git

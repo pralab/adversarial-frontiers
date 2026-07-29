@@ -1,0 +1,26 @@
+{
+  "norm": "L0",
+  "Q": 8000,
+  "grain": 10,
+  "cap_per_attack": 1000,
+  "construction": "autoaoi_sequential_snapshot",
+  "used_queries": 8000,
+  "n_attacks": 11,
+  "n_design_models": 17,
+  "n_val_models": 13,
+  "train_aoi": 0.988527,
+  "val_aoi": 0.985856,
+  "attacks": {
+    "sigma_zero": 900,
+    "sigma_zero_rst1": 900,
+    "sigma_zero_rst5": 900,
+    "sigma_zero_rst2": 800,
+    "sigma_zero_rst4": 800,
+    "sigma_zero_top1": 800,
+    "sigma_zero_top2": 800,
+    "pdpgd": 700,
+    "pdpgd_top1": 600,
+    "pdpgd_top2": 600,
+    "fmn": 200
+  }
+}

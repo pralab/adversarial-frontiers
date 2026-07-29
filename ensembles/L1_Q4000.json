@@ -1,0 +1,22 @@
+{
+  "norm": "L1",
+  "Q": 4000,
+  "grain": 10,
+  "cap_per_attack": 1000,
+  "construction": "autoaoi_sequential_snapshot",
+  "used_queries": 4000,
+  "n_attacks": 7,
+  "n_design_models": 17,
+  "n_val_models": 13,
+  "train_aoi": 0.980269,
+  "val_aoi": 0.978288,
+  "attacks": {
+    "apgd_min_ce": 1000,
+    "apgd_min_dlr": 1000,
+    "apgd_min_ce_rst1": 900,
+    "pdpgd": 400,
+    "pdpgd_rst3": 400,
+    "fmn_rst5": 200,
+    "fmn": 100
+  }
+}
