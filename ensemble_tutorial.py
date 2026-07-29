@@ -39,6 +39,8 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _():
+    import importlib
+    import subprocess
     import sys
     from pathlib import Path
 
@@ -46,12 +48,19 @@ def _():
     import numpy as np
     import torch
 
+    REPO = "https://github.com/pralab/adversarial-frontiers"
+
+    # molab and marimo.app fetch the notebook file on its own, so the rest of the
+    # repository has to be pulled in when it is not already sitting next to it.
     HERE = Path(__file__).parent
-    sys.path.insert(0, str(HERE / "src"))
+    ROOT = HERE if (HERE / "src" / "ens_runner.py").exists() else HERE / "adversarial-frontiers"
+    if not (ROOT / "src" / "ens_runner.py").exists():
+        subprocess.run(["git", "clone", "--depth", "1", REPO, str(ROOT)], check=True)
+    sys.path.insert(0, str(ROOT / "src"))
 
-    import ens_runner as er
-    import importlib
-
+    # import_module keeps marimo's package manager from trying to pip-install
+    # ens_runner, which is a module in this repository rather than a distribution
+    er = importlib.import_module("ens_runner")
     importlib.reload(er)
 
     REF = np.load(er.REFERENCE, allow_pickle=True)

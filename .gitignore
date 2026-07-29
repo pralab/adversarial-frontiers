@@ -1,5 +1,6 @@
-# RobustBench checkpoints download at runtime
-models/
+# RobustBench checkpoints download at runtime (repo root only,
+# an unanchored models/ would also match src/models/)
+/models/
 
 # python / marimo scratch
 __pycache__/
