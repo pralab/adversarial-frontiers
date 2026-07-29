@@ -2,11 +2,8 @@
 # an unanchored models/ would also match src/models/)
 /models/
 
-# python / marimo scratch
+# python scratch
 __pycache__/
 *.pyc
 .venv/
-**/__marimo__/*
-!**/__marimo__/session/
-!**/__marimo__/session/*.json
 .DS_Store

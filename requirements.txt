@@ -3,7 +3,6 @@
 # For CUDA, install torch first from https://pytorch.org (pick your CUDA build),
 # then run: pip install -r requirements.txt
 
-marimo>=0.13
 torch>=2.0.0
 torchvision>=0.15.0
 numpy>=1.24.0
