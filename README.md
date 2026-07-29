@@ -1,4 +1,4 @@
-[![Project Page](https://img.shields.io/badge/Project%20Page-adversarial--frontier.github.io-0b7285?style=for-the-badge&logo=googlechrome&logoColor=white)](https://adversarial-frontier.github.io/) [![arXiv](https://img.shields.io/badge/arXiv-2607.19855-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2607.19855) [![Open in Colab](https://img.shields.io/badge/Tutorial-open%20in%20Colab-f9ab00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb) [![Open in molab](https://img.shields.io/badge/-open%20in%20molab-2ea44f?style=for-the-badge)](https://molab.marimo.io/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb)
+[![Project Page](https://img.shields.io/badge/project-page-0b7285)](https://adversarial-frontier.github.io/) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb) [![Open in molab](https://img.shields.io/badge/open%20in-molab-2ea44f)](https://molab.marimo.io/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb) [![arXiv](https://img.shields.io/badge/arXiv-2607.19855-b31b1b)](https://arxiv.org/abs/2607.19855)
 
 # Adversarial Frontiers: Minimum-Norm Attack Ensembles for Robustness Evaluation
 
@@ -99,7 +99,7 @@ net = load_model(model_name="Addepalli2021Towards_RN18", dataset="cifar10",
 
 The tutorial walks through the whole method interactively, from what a robustness curve is, through picking an ensemble and running it, to reading DOI against the models we tested in the paper.
 
-[![Open in Colab](https://img.shields.io/badge/Tutorial-open%20in%20Colab-f9ab00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb) [![Open in molab](https://img.shields.io/badge/-open%20in%20molab-2ea44f?style=for-the-badge)](https://molab.marimo.io/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb) [![Open in molab](https://img.shields.io/badge/open%20in-molab-2ea44f)](https://molab.marimo.io/github/pralab/adversarial-frontiers/blob/main/ensemble_tutorial.ipynb)
 
 Or run it locally:
 
