@@ -417,6 +417,34 @@ def _(choices, er, mo, model_ui, n_ui, norm_ui, plt, run_ui, tier_ui):
 
 
 @app.cell(hide_code=True)
+def _(mo, norm_ui, spec):
+    mo.md(rf"""
+    ## 3. Your attack frontier
+
+    Each attack runs under its own share of the budget, and the ensemble result is
+    the per-sample minimum over all of them,
+
+    $$d_{{E}}(x) \;=\; \min_{{a \in E}} d_a(x),$$
+
+    which is the **attack frontier**, the tightest estimate this pool can give for
+    this model. The red dashed line below is the **defense frontier**, the
+    sample-wise hardest envelope over all 20 models we tested.
+
+    Outside the notebook, that is the whole API:
+
+    ```python
+    import ens_runner as er
+
+    x, y    = er.load_samples(1000)                      # the paper's 1000 images
+    spec    = er.load_ensemble("{norm_ui.value}", {spec["Q"]})   # an ensemble we report
+    dist, _ = er.run_ensemble(net, x, y, "{norm_ui.value}", spec["attacks"], er.pick_device())
+    score   = er.doi(dist, defense_frontier, eps_max)  # both from data/reference_cifar10.npz
+    ```
+    """)
+    return
+
+
+@app.cell(hide_code=True)
 def _(choices, er, mo, model_ui, n_ui, norm_ui, run_ui, spec):
     mo.stop(
         not run_ui.value,
@@ -501,37 +529,24 @@ def _(
     _finite = dist[np.isfinite(dist)]
     mo.vstack([
         mo.md(rf"""
-    ## 3. Your attack frontier
-
-    Each attack ran under its own share of the budget; the ensemble result is
-    the per-sample minimum over all of them,
-
-    $$d_{{E}}(x) \;=\; \min_{{a \in E}} d_a(x),$$
-
-    which is the **attack frontier**, the tightest estimate this pool can give for
-    this model. The red dashed line is the **defense frontier**, the sample-wise
-    hardest envelope over all 20 models we tested:
-    $d^{{*}}_{{\text{{def}}}}(x) = \max_{{f \in M}} d_E(x; f)$. No single model achieves
-    it, and it is the yardstick DOI measures against.
-
-    To do this against your own model, outside the notebook, that is the whole API:
-
-    ```python
-    import ens_runner as er
-
-    x, y    = er.load_samples(1000)                      # the paper's 1000 images
-    spec    = er.load_ensemble("{_norm}", {spec["Q"]})   # an ensemble we report
-    dist, _ = er.run_ensemble(net, x, y, "{_norm}", spec["attacks"], er.pick_device())
-    score   = er.doi(dist, defense_frontier, eps_max)  # both from data/reference_cifar10.npz
-    ```
-
-    Done: **{n_eval} samples**, {len(spec["attacks"])} attacks,
-    {spec["Q"]} queries/sample on `{device}`. Median perturbation
-    **{np.median(_finite):.4f}** · {int((~np.isfinite(dist)).sum())} samples never
-    broken · {int((dist == 0).sum())} already misclassified.
+    **{n_eval} samples**, {len(spec["attacks"])} attacks, {spec["Q"]} queries/sample
+    on `{device}`. Median perturbation **{np.median(_finite):.4f}** ·
+    {int((~np.isfinite(dist)).sum())} never broken ·
+    {int((dist == 0).sum())} already misclassified.
     """),
         _fig,
     ])
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## 4. Your DOI, and where it ranks
+
+    Every model in the table is scored the same way as yours: at the budget you
+    selected, against the Q=12000 defense frontier.
+    """)
     return
 
 
@@ -586,11 +601,6 @@ def _(REF, dist, entry, er, mo, n_eval, norm_ui, tier_ui):
     )
     mo.md(
         rf"""
-    ## 4. Your DOI, and where it ranks
-
-    Every model in the table is scored the same way as yours: at the budget you
-    selected, against the Q=12000 defense frontier.
-
     ### {entry["rb_name"]} scores DOI = {my_doi * 100:.1f} in {_norm}, rank {_rank} of {len(_rows)}
     {"Above the defense frontier, more robust than any model in the pool."
      if my_doi > 1 else ""}
