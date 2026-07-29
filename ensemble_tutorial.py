@@ -98,10 +98,6 @@ def _():
     def _need(module):
         return importlib.util.find_spec(module) is None
 
-    # Satisfy the awkward dependencies here rather than leaving them to the
-    # notebook runner, which installs one module at a time by name and fails on
-    # all three: pkg_resources is not a distribution, adv-lib needs the build
-    # constraint above, and robustbench on PyPI omits autoattack, which is on git.
     if _need("pkg_resources"):
         _install("setuptools<81")
     if _need("adv_lib"):
