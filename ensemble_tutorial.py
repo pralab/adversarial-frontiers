@@ -408,14 +408,9 @@ def _(choices, er, mo, model_ui, n_ui, norm_ui, plt, run_ui, tier_ui):
         mo.md("---"),
         mo.hstack([model_ui, n_ui, run_ui], justify="start", gap=2),
         mo.md(
-            f"<small>◆ marks the **{_npool} models we evaluated** in the paper under"
-            f" `{'Linf' if norm_ui.value == 'Linf' else 'L2'}` checkpoints, annotated"
-            f" with the DOI we report. Pick one and your run should land on it,"
-            f" which is the quickest way to convince yourself the pipeline is"
-            f" faithful. The other {len(choices) - _npool} are models the paper never"
-            f" saw. *cached* = already downloaded; the rest fetch on first use."
-            f" A checkpoint's threat model comes from how it was trained,"
-            f" independently of the norm you attack it in.</small>"
+            f"<small>◆ marks the **{_npool} models we tested**, shown with the DOI we"
+            f" report. Pick one and your run should land on it. Checkpoints download"
+            f" on first use.</small>"
         ),
     ])
     return (spec,)
@@ -595,13 +590,8 @@ def _(REF, dist, entry, er, mo, n_eval, norm_ui, tier_ui):
         rf"""
     ## 4. Your DOI, and where it ranks
 
-    Your model's AUREC divided by the defense frontier's, exactly as defined in
-    section 1. Two things are held fixed so the table below is a fair comparison.
-    The denominator is always the **Q=12000** defense frontier, the strongest
-    yardstick in the paper, which keeps scores comparable across tiers. The
-    numerators are read at **the tier you selected**. A smaller budget leaves larger
-    distances, which would otherwise flatter your model against numbers computed
-    at 12k.
+    Every model in the table is scored the same way as yours: at the budget you
+    selected, against the Q=12000 defense frontier.
 
     ### {entry["rb_name"]} scores DOI = {my_doi * 100:.1f} in {_norm}, rank {_rank} of {len(_rows)}
     {"Above the defense frontier, more robust than any model in the pool."
